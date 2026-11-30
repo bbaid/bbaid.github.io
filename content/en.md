@@ -451,6 +451,7 @@ I work across the whole chain: finding and cleaning open data, analysis in Pytho
 ## Education and experience {#about-path}
 
 - **2023 – now** **Sofia University “St. Kliment Ohridski”** — BSc Geospatial Systems and Technologies, Faculty of Geology and Geography. Grade average 5.95 / 6.00. Three Erasmus+ exchanges.
+- **Nov 2026 – now** **Institute for Geospatial Research and Technologies**, Sofia University — research intern.
 - **2026 – now** **GIS Club SU** — founder and chair.
 - **2026** **CASSINI Hackathon**, 11th edition — team NeroSense.
 - **2020 – 2023** **Uni4kids** — intern, science communicator.
@@ -546,6 +547,11 @@ Bilingual interactive map of 1,372 protected centuries-old trees from the nation
 - `tools`: Mapbox GL JS · Python
 
 ## Experience and leadership {#cv-experience}
+
+### Institute for Geospatial Research and Technologies, Sofia University {#cv-igit}
+
+- `when`: Nov 2026 – now
+- `role`: research intern
 
 ### GIS Club SU, Sofia University {#cv-club}
 
