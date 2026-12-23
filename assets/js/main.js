@@ -1,4 +1,4 @@
-/* Portfolio interactions: theme and language toggles, project filter, map viewer, atlas book, scroll reveal. */
+/* Portfolio interactions: theme and language toggles, project filter, map viewer, atlas book, wall of vintage sheets, scroll reveal. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -312,6 +312,32 @@
   }
 
   toArray(document.querySelectorAll('.book')).forEach(initBook);
+
+  /* ── Old School Bulgaria: the whole sheets hang on the board, then come together as the country ── */
+  toArray(document.querySelectorAll('[data-wall]')).forEach(function (wall) {
+    var button = wall.parentNode.querySelector('[data-wall-toggle]');
+    var timer = null;
+    function flip() {
+      var label = button.textContent;
+      wall.classList.toggle('is-hung');
+      button.textContent = button.dataset.other;
+      button.dataset.other = label;
+    }
+    button.addEventListener('click', function () {
+      clearTimeout(timer);
+      if (wallIo) wallIo.disconnect();
+      flip();
+    });
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wallIo = !still && 'IntersectionObserver' in window && new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      wallIo.disconnect();
+      timer = setTimeout(flip, 1800);
+    }, { threshold: 0.45 });
+    if (!wallIo) return;
+    flip();
+    wallIo.observe(wall);
+  });
 
   /* ── Scroll reveal ── */
   var reveals = toArray(document.querySelectorAll('.reveal'));

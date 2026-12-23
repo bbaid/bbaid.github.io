@@ -18,7 +18,8 @@ pages it wrote. The script needs Python 3.9 or newer and nothing else.
 ```
 content/en.md              all the English text; also names the images and links
 content/bg.md              the Bulgarian text
-templates/atlas-book.html  the pages of the V4+2 atlas book (the one part not in markdown)
+templates/atlas-book.html  the pages of the V4+2 atlas book (not in markdown)
+templates/vintage-wall.html  the wall of vintage sheets, written by tools/vintage_wall.py
 build.py                   turns content/ into the pages below
 
 index.html      cv/index.html         English site and CV      ┐ written by build.py:
@@ -109,6 +110,21 @@ To add a sheet, save it as WebP in `assets/img/atlas/` (about 1400 px wide) and
 copy one `<li class="page page-map">` block, changing `data-title`, `data-full`,
 `data-caption`, and the image `src` and `alt`. Write image paths as
 `{{root}}assets/img/atlas/…`. Keep the cover first and the back cover last.
+
+## The Old School Bulgaria wall
+
+`templates/vintage-wall.html` and `assets/img/vintage/` are written by a script
+from the finished sheets, so do not edit them by hand. After redrawing a sheet:
+
+```bash
+/path/to/envs/geo/bin/python tools/vintage_wall.py ~/.t3/projects/bulgaria-vintage-map
+python3 build.py
+```
+
+The names of the sheets are in the content files, under `{#oldschool}`; each id
+is the file name of a map. To add a sheet, give it a place in `SEEDS` (the ground
+it is cut to) and in `HANG` (its spot among the whole sheets) in the script, and a
+heading in both content files.
 
 ## Checking and previewing
 
