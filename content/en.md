@@ -100,6 +100,55 @@ A 36-sheet A3 atlas rebuilt for the *Common Spatial Development Strategy of the 
 - `book-overview-caption`: All sheets of the V4+2 Map Atlas side by side: transport, technical infrastructure, population, economy, environment and barriers.
 - `book-hint`: Click a page, swipe, or use the arrow keys to turn pages.
 
+## The Old School Bulgaria project {#oldschool}
+
+Fifteen maps in the manner of the 1920s: crayon-like relief, towns in solid ink, hand-style lettering. Each shows one region at its own scale. Here every sheet is cut down to the ground it knows best, and side by side the pieces make Bulgaria.
+
+Nothing is redrawn to fit. The sheets share one straight grid of parallels and meridians, so each piece lands on its true place. Two corners are still bare: no sheet covers the land around Elhovo or the hills west of the Struma, so they are only chalked in.
+
+- `kicker`: Art project · Map wall
+- `method`: **How:** the relief is shaded in Python from elevation models, the sheets are drawn in QGIS by script, and one more script cuts them along the seams.
+- `tags`: QGIS, PyQGIS, Python, Shapely, OpenStreetMap
+- **15** map sheets
+- **4** scales
+- **2** missing corners
+- `wall-apart`: Hang the whole sheets
+- `wall-together`: Piece Bulgaria together
+- `wall-hint`: Select a piece to see its whole sheet.
+- `credit`: Data: JICA, EU-DTM, Copernicus DEM GLO-30 (© DLR, Airbus, ESA), © OpenStreetMap contributors
+
+<!-- The sheets on the wall. Each id is the file name of the map. -->
+
+#### Western Danubian Plain {#dunavska_ravnina_zapad}
+
+#### Middle Danubian Plain {#dunavska_ravnina_sreda}
+
+#### Eastern Danubian Plain {#dunavska_ravnina_iztok}
+
+#### Northern Black Sea coast {#severno_chernomorie}
+
+#### Western Stara Planina {#stara_planina_zapad}
+
+#### Middle Stara Planina {#stara_planina_sreda}
+
+#### Eastern Stara Planina {#stara_planina_iztok}
+
+#### Kraishte {#kraishte}
+
+#### Sofia and Sredna Gora {#sofia_sredna_gora}
+
+#### Valley of the Roses {#rozova_dolina}
+
+#### Upper Thracian Plain {#trakijska_nizina}
+
+#### Southern Black Sea coast {#yuzhno_chernomorie}
+
+#### Rila {#rila}
+
+#### Pirin {#pirin}
+
+#### The Rhodopes {#rodopi}
+
 ## Filters {#filters}
 
 - `all`: All
@@ -109,6 +158,22 @@ A 36-sheet A3 atlas rebuilt for the *Common Spatial Development Strategy of the 
 - `people`: People and territory
 
 ## Projects {#projects}
+
+### GeoClimateGuard: where wildfires can start in Bulgaria {#geoclimateguard}
+
+A national wildfire susceptibility map on one 100 m grid. A Random Forest model in ArcGIS Pro learns from ten years of NASA FIRMS fire detections and 23 layers of terrain, climate, vegetation and human access. Tested on regions it never saw, it catches 57% of fires (MCC 0.47), and distance to tracks and trails matters most. A team project of five: I prepared the data and built the model.
+
+- `kicker`: Wildfire · Machine learning · Team project
+- `tags`: ArcGIS Pro, Random Forest, NASA FIRMS, CHELSA, Copernicus, Spatial cross-validation
+- `cat`: climate nature
+- `image`: geoclimateguard
+- `image-alt`: Hexagon map of Bulgaria coloured from blue (very low) to red (very high) wildfire susceptibility: low in Rila, Pirin and the Western Rhodopes, high in the Fore-Balkan and the Danube plain
+- `caption`: GeoClimateGuard: relative wildfire susceptibility of Bulgaria, from a Random Forest model on 23 predictor layers.
+- `link`: GeoClimateGuard_presentation.pdf
+- `link-label`: Presentation (PDF)
+- **23** predictor layers
+- **28,025** training points
+- **100 m** grid
 
 ### Bulgaria’s warming stripes {#stripes}
 

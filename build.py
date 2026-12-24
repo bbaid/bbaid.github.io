@@ -8,7 +8,8 @@
 content/en.md is the master: it holds the English text and names the images,
 links and categories. Every other language file (content/bg.md) only carries
 text, matched to the master by {#id}; whatever it leaves out falls back to
-English. The pages of the atlas book live in templates/atlas-book.html.
+English. The pages of the atlas book live in templates/atlas-book.html, the wall
+of vintage sheets in templates/vintage-wall.html (see tools/vintage_wall.py).
 
 No third-party packages are needed.
 """
@@ -34,13 +35,13 @@ LANGUAGES = [("en", ""), ("bg", "bg/")]
 # may override one (the Bulgarian CV has its own PDF), but need not repeat it.
 DATA_KEYS = {
     "url", "email", "linkedin", "github", "image", "image-top", "cat", "wide",
-    "more-image", "map", "source", "repo", "team", "upcoming", "pdf", "compact",
+    "more-image", "map", "source", "repo", "team", "upcoming", "pdf", "compact", "link",
 }
 # Text that is usually the same in every language; left out of the progress count.
 SAME_ANYWAY = {"tags", "tools", "second-name", "figure-label", "label-linkedin", "label-github", "coordinates"}
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700"
-         "&family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap")
+         "&family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Neucha&display=swap")
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c2219'/%3E"
         "%3Cpath d='M10 44c8-14 14-4 22-14s12-12 22-10' fill='none' stroke='%239fd0a8' stroke-width='4' stroke-linecap='round'/%3E"
         "%3Cpath d='M10 54c8-12 16-4 24-12s12-10 20-8' fill='none' stroke='%239fd0a8' stroke-width='4' stroke-linecap='round' opacity='.55'/%3E"
@@ -502,6 +503,39 @@ def atlas(page: Page, d: Doc) -> str:
     </article>"""
 
 
+def oldschool(page: Page, d: Doc) -> str:
+    o = d.nodes["oldschool"]
+    wall = (ROOT / "templates/vintage-wall.html").read_text(encoding="utf-8").rstrip("\n").replace("{{root}}", page.root)
+    for sheet in o.children:
+        wall = wall.replace("{{" + sheet.id + "}}", attr(sheet.title))
+    if "{{" in wall:
+        raise BuildError("templates/vintage-wall.html has a sheet with no heading under {#oldschool}")
+    body = "\n".join(f"          <p>{md(p)}</p>" for p in o.paras)
+    return f"""    <!-- Featured: the vintage sheets, cut and pieced together into Bulgaria -->
+    <article class="feature oldschool reveal" id="oldschool">
+      <div class="feature-head">
+        <div class="feature-body">
+          <p class="kicker">{esc(o.get('kicker'))}</p>
+          <h3>{esc(o.title)}</h3>
+{body}
+        </div>
+        <div class="feature-aside">
+{mini_facts(o, '          ')}          <p class="method">{md(o.get('method'))}</p>
+          <ul class="tags">{tags(o.get('tags'))}</ul>
+        </div>
+      </div>
+
+      <div class="board" data-wall>
+{wall}
+      </div>
+      <p class="board-bar">
+        <button type="button" class="btn" data-wall-toggle data-other="{attr(o.get('wall-together'))}">{esc(o.get('wall-apart'))}</button>
+        <span>{esc(o.get('wall-hint'))}</span>
+      </p>
+      <p class="board-credit">{esc(o.get('credit'))}</p>
+    </article>"""
+
+
 def card(page: Page, c: Node, view_label: str) -> str:
     r = page.root
     classes = "card" + (" card-wide" if c.has("wide") else "") + " reveal"
@@ -515,6 +549,9 @@ def card(page: Page, c: Node, view_label: str) -> str:
         parts.append(f'          <ul class="tags">{tags(c.get("tags"))}</ul>')
     if c.has("more"):
         parts.append(f'          <button class="more" type="button" {viewer(c.id, c.get("more-image"), c.get("more-caption"), r)}>{esc(c.get("more"))}</button>')
+    if c.has("link"):  # a file in the repo (made relative to this page) or a full URL
+        href = c.get("link") if "://" in c.get("link") else r + c.get("link")
+        parts.append(f'          <a class="more more-link" href="{attr(href)}">{esc(c.get("link-label"))}</a>')
     return f"""      <article class="{classes}" data-cat="{attr(c.get('cat'))}">
         <button class="{media}" type="button" data-label="{attr(view_label)}" {viewer(c.id, c.get('image'), c.get('caption'), r)}>
           {picture(c.get('image'), c.get('image-alt'), r)}
@@ -541,6 +578,8 @@ def work(page: Page, d: Doc, number: int) -> str:
     return f"""<section class="section" id="work">
   <div class="wrap">
 {section_head(w, number)}
+
+{oldschool(page, d)}
 
 {atlas(page, d)}
 
