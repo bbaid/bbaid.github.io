@@ -579,9 +579,9 @@ def work(page: Page, d: Doc, number: int) -> str:
   <div class="wrap">
 {section_head(w, number)}
 
-{atlas(page, d)}
-
 {oldschool(page, d)}
+
+{atlas(page, d)}
 
     <div class="filters" role="group" aria-label="{attr(ui.get('filter'))}">
 {filters}

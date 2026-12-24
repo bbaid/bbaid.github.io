@@ -304,7 +304,7 @@ html:not(.js) .book-bar, html:not(.js) [data-book-zoom], html:not(.js) .book-hin
    the piece cut from it (--cut). `.is-hung` moves the sheets to their places
    in the hang (--hang) and gives them their full paper back (--whole).
    The blackboard keeps its colours in both themes. */
-.oldschool { margin-top: clamp(28px, 4vw, 48px); }
+.feature + .feature { margin-top: clamp(28px, 4vw, 48px); }
 .board { position: relative; aspect-ratio: 1000 / 658; margin-top: clamp(22px, 3vw, 36px); container-type: inline-size; overflow: hidden; border-radius: 3px;
   background: radial-gradient(60% 45% at 72% 82%, rgb(255 255 255 / 7%), transparent), radial-gradient(50% 60% at 18% 20%, rgb(255 255 255 / 5%), transparent), #26372f;
   box-shadow: 0 0 0 clamp(5px, 1vw, 11px) #7a5230, 0 0 0 calc(clamp(5px, 1vw, 11px) + 1px) #4c311b, 0 18px 34px -12px rgb(0 0 0 / 50%); }
